@@ -4,7 +4,7 @@
 \alias{sy_ggtheme}
 \title{Apply gg theme func}
 \usage{
-sy_ggtheme(lw = 0.25, ts = 10, set_global = TRUE)
+sy_ggtheme()
 }
 \description{
 A reusable ggtheme func

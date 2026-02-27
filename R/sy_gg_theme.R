@@ -1,17 +1,14 @@
-library(ggplot2)
-library(here)
-
 #' Apply gg theme func
 #'
 #' A reusable ggtheme func
 #'
 #' @export
-sy_ggtheme <- function(lw = 0.25, ts = 10, set_global = TRUE) {
-  th <- theme_minimal() +
-    theme(
-      plot.title = element_text(hjust = 0.5, face = "bold"),
-      plot.subtitle = element_text(hjust = 0.5),
-      plot.caption = element_text(hjust = 0, size = 8, lineheight = 1.2),
+sy_ggtheme <- function() {
+  th <- ggplot2::theme_minimal() +
+    ggplot2::theme(
+      plot.title = ggplot2::element_text(hjust = 0.5, face = "bold"),
+      plot.subtitle = ggplot2::element_text(hjust = 0.5),
+      plot.caption = ggplot2::element_text(hjust = 0, size = 8, lineheight = 1.2),
       legend.position = "bottom"
     )
 
@@ -24,12 +21,12 @@ sy_ggtheme <- function(lw = 0.25, ts = 10, set_global = TRUE) {
 #' @export
 sy_ggsave <- function(plt, strName, cmW, cmH, dpi = 500, typ = c("svg", "pdf", "png")) {
   if (missing(plt)) {
-    plt <- last_plot()
+    plt <- ggplot2::last_plot()
   }
 
   for (t in typ) {
-    ggsave(
-      filename = here(paste0(strName, ".", t)),
+    ggplot2::ggsave(
+      filename = here::here(paste0(strName, ".", t)),
       plot = plt,
       device = t,
       scale = 1,
